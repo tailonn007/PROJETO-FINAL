@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-cabecalho',
-  styleUrl: './cabecalho.css',
+  standalone: true,
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './cabecalho.html',
+  styleUrl: './cabecalho.css'
 })
 export class Cabecalho {}
