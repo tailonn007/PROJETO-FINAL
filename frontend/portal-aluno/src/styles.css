@@ -1,1 +1,93 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #faf6f2;
+  color: #2b1d1f;
+}
+
+.container {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #eadfd7;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.sub {
+  color: #6b5658;
+  margin-top: 4px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #eee4dc;
+}
+
+.form-pedido {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0 20px;
+}
+
+.form-pedido select,
+.form-pedido input {
+  padding: 9px 12px;
+  border: 1px solid #d5c5ba;
+  border-radius: 6px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.form-pedido button {
+  background: #4a2328;
+  color: #fff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.lista-pedidos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.lista-pedidos li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #eee4dc;
+  border-radius: 8px;
+}
+
+.lista-pedidos p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #5c494b;
+}
+
+.status {
+  font-size: 12px;
+  font-weight: 600;
+  background: #f5ebe6;
+  color: #4a2328;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
