@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { prisma } from '../database';
 
 export class SolicitacaoController {
-  // Listar todas as solicitações de um aluno
+
   async listarPorAluno(req: Request, res: Response) {
     try {
       const { matricula } = req.params;
@@ -24,7 +24,6 @@ export class SolicitacaoController {
     }
   }
 
-  // Criar uma nova solicitação
   async criar(req: Request, res: Response) {
     try {
       const { matricula, tipo, observacao } = req.body;

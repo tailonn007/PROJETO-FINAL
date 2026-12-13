@@ -1,12 +1,21 @@
 import { Request, Response } from 'express';
-import { Nota } from '@prisma/client';
 import { prisma } from '../database';
 
+interface NotaItem {
+  id: number;
+  disciplina: string;
+  unidade1: number | null;
+  unidade2: number | null;
+  unidade3: number | null;
+  unidade4: number | null;
+  faltas: number;
+  alunoId: number;
+}
+
 export class AlunoController {
-  // Buscar dados do aluno e seu boletim completo pela matrícula
   async getBoletim(req: Request, res: Response) {
     try {
-      const { matricula } = req.params;
+      const matricula = String(req.params.matricula);
 
       const aluno = await prisma.aluno.findUnique({
         where: { matricula },
@@ -17,7 +26,7 @@ export class AlunoController {
         return res.status(404).json({ erro: 'Aluno não encontrado.' });
       }
 
-      const boletimFormatado = aluno.notas.map((nota: Nota) => {
+      const boletimFormatado = aluno.notas.map((nota: NotaItem) => {
         const notasValidas = [nota.unidade1, nota.unidade2, nota.unidade3, nota.unidade4].filter(
           (n): n is number => n !== null
         );
@@ -48,7 +57,6 @@ export class AlunoController {
     }
   }
 
-  // Rota auxiliar para cadastrar um aluno de teste com notas
   async criarAlunoTeste(req: Request, res: Response) {
     try {
       const { matricula, nome, turma, anoLetivo, notas } = req.body;
