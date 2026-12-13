@@ -1,6 +1,14 @@
-export interface SolicitacaoItem {
-  id?: number;
+export interface Solicitacao {
+  id: number;
   tipo: string;
-  descricao: string;
-  status?: string;
+  observacao?: string | null;
+  status: 'Pendente' | 'Em Análise' | 'Concluído' | string;
+  dataCriacao: string;
+  alunoId: number;
+}
+
+export interface NovaSolicitacaoDTO {
+  matricula: string;
+  tipo: string;
+  observacao?: string;
 }

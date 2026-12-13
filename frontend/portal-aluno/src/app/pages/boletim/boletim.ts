@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PortalService } from '../../services/portal.service';
-import { BoletimItem } from '../../models/aluno';
+import { Nota } from '../../models/aluno';
 
 @Component({
   selector: 'app-boletim',
@@ -11,13 +11,13 @@ import { BoletimItem } from '../../models/aluno';
   styleUrl: './boletim.css'
 })
 export class Boletim implements OnInit {
-  itens: BoletimItem[] = [];
+  itens: Nota[] = [];
 
   constructor(private portalService: PortalService) {}
 
   ngOnInit(): void {
-    this.portalService.getBoletim(1).subscribe((dados) => {
-      this.itens = dados;
+    this.portalService.getBoletim('2026001').subscribe((dados) => {
+      this.itens = dados.boletim;
     });
   }
 }

@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Aluno {
+  id           Int           @id @default(autoincrement())
+  matricula    String        @unique
+  nome         String
+  turma        String
+  anoLetivo    Int
+  notas        Nota[]
+  solicitacoes Solicitacao[]
+}
+
+model Nota {
+  id         Int    @id @default(autoincrement())
+  disciplina String
+  unidade1   Float?
+  unidade2   Float?
+  unidade3   Float?
+  unidade4   Float?
+  faltas     Int    @default(0)
+  alunoId    Int
+  aluno      Aluno  @relation(fields: [alunoId], references: [id])
+}
+
+model Solicitacao {
+  id          Int      @id @default(autoincrement())
+  tipo        String
+  observacao  String?  @db.Text
+  status      String   @default("Pendente")
+  dataCriacao DateTime @default(now())
+  alunoId     Int
+  aluno       Aluno    @relation(fields: [alunoId], references: [id])
+}

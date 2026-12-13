@@ -2,17 +2,17 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PortalService } from '../../services/portal.service';
-import { SolicitacaoItem } from '../../models/solicitacao';
+import { Solicitacao } from '../../models/solicitacao';
 
 @Component({
   selector: 'app-solicitacoes',
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './solicitacoes.html',
-  styleUrl: './solicitacoes.css'
+  styleUrl: './solicitacoes.css',
 })
 export class Solicitacoes implements OnInit {
-  lista: SolicitacaoItem[] = [];
+  lista: Solicitacao[] = [];
   tipo = 'Declaração de Matrícula';
   descricao = '';
 
@@ -23,7 +23,7 @@ export class Solicitacoes implements OnInit {
   }
 
   carregar(): void {
-    this.portalService.getSolicitacoes().subscribe((dados) => {
+    this.portalService.getSolicitacoes('2026001').subscribe((dados) => {
       this.lista = dados;
     });
   }
@@ -33,8 +33,9 @@ export class Solicitacoes implements OnInit {
 
     this.portalService
       .criarSolicitacao({
+        matricula: '2026001',
         tipo: this.tipo,
-        descricao: this.descricao.trim()
+        observacao: this.descricao.trim(),
       })
       .subscribe((criada) => {
         this.lista = [criada, ...this.lista];

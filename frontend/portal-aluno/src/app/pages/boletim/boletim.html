@@ -2,20 +2,30 @@
   <h2>Boletim e Frequência</h2>
   <p class="sub">Acompanhamento de notas e presença do aluno.</p>
 
-  <table>
-    <thead>
-      <tr>
-        <th>Disciplina</th>
-        <th>Nota</th>
-        <th>Frequência</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let item of itens">
-        <td>{{ item.disciplina }}</td>
-        <td>{{ item.nota }}</td>
-        <td>{{ item.frequencia }}%</td>
-      </tr>
-    </tbody>
-  </table>
+      <table>
+  <thead>
+    <tr>
+      <th>Disciplina</th>
+      <th>1ª Unid.</th>
+      <th>2ª Unid.</th>
+      <th>3ª Unid.</th>
+      <th>4ª Unid.</th>
+      <th>Média</th>
+      <th>Faltas</th>
+      <th>Situação</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of itens">
+      <td>{{ item.disciplina }}</td>
+      <td>{{ item.unidade1 ?? '-' }}</td>
+      <td>{{ item.unidade2 ?? '-' }}</td>
+      <td>{{ item.unidade3 ?? '-' }}</td>
+      <td>{{ item.unidade4 ?? '-' }}</td>
+      <td>{{ item.media ?? '-' }}</td>
+      <td>{{ item.faltas }}</td>
+      <td>{{ item.situacao }}</td>
+    </tr>
+  </tbody>
+</table>
 </section>
