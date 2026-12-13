@@ -1,1 +1,21 @@
-<p>boletim works!</p>
+<section class="card">
+  <h2>Boletim e Frequência</h2>
+  <p class="sub">Acompanhamento de notas e presença do aluno.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Disciplina</th>
+        <th>Nota</th>
+        <th>Frequência</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of itens">
+        <td>{{ item.disciplina }}</td>
+        <td>{{ item.nota }}</td>
+        <td>{{ item.frequencia }}%</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
