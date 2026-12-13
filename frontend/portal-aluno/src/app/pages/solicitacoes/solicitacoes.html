@@ -1,1 +1,32 @@
-<p>solicitacoes works!</p>
+<section class="card">
+  <h2>Solicitações Escolares</h2>
+  <p class="sub">Envie pedidos e acompanhe o andamento sem depender de mensagens soltas.</p>
+
+  <form (ngSubmit)="enviar()" class="form-pedido">
+    <select [(ngModel)]="tipo" name="tipo">
+      <option value="Declaração de Matrícula">Declaração de Matrícula</option>
+      <option value="Histórico Escolar">Histórico Escolar</option>
+      <option value="Atendimento da Secretaria">Atendimento da Secretaria</option>
+    </select>
+
+    <input
+      type="text"
+      [(ngModel)]="descricao"
+      name="descricao"
+      placeholder="Descreva o que você precisa..."
+      required
+    />
+
+    <button type="submit">Enviar solicitação</button>
+  </form>
+
+  <ul class="lista-pedidos">
+    <li *ngFor="let p of lista">
+      <div>
+        <strong>{{ p.tipo }}</strong>
+        <p>{{ p.descricao }}</p>
+      </div>
+      <span class="status">{{ p.status || 'PENDENTE' }}</span>
+    </li>
+  </ul>
+</section>
