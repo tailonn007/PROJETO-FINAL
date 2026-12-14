@@ -17,9 +17,19 @@ export interface Aluno {
   nome: string;
   turma: string;
   anoLetivo: number;
+  email?: string | null;
 }
 
 export interface BoletimResponse {
   aluno: Aluno;
   boletim: Nota[];
+}
+
+export type PerfilAcesso = 'ALUNO' | 'EDUCADOR';
+
+export interface EmailAutorizado {
+  id: number;
+  email: string;
+  perfil: PerfilAcesso | 'PROFESSOR';
+  matricula?: string | null;
 }

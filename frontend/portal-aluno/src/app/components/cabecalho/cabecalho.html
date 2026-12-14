@@ -1,10 +1,19 @@
-<header class="topo">
-  <div>
-    <span class="tag">PORTAL DO ALUNO</span>
-    <h1>Educandário Carvalho Santos</h1>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-block" routerLink="/boletim" aria-label="Portal do aluno, início">
+      <div class="brand-mark"><span>E</span><i></i><span>C</span></div>
+      <div class="brand-copy">
+        <span class="brand-eyebrow">PORTAL DO ALUNO <b>·</b> 2026</span>
+        <span class="brand-title">Educandário <em>Carvalho Santos</em></span>
+      </div>
+    </a>
+    <nav class="nav-pills" aria-label="Navegação principal">
+      <a routerLink="/boletim" routerLinkActive="is-active" class="nav-pill" ariaCurrentWhenActive="page">
+        <span class="nav-icon">↗</span> Meu boletim
+      </a>
+      <a routerLink="/solicitacoes" routerLinkActive="is-active" class="nav-pill" ariaCurrentWhenActive="page">
+        <span class="nav-icon">＋</span> Solicitações
+      </a>
+    </nav>
   </div>
-  <nav class="menu">
-    <a routerLink="/boletim" routerLinkActive="ativo">Boletim</a>
-    <a routerLink="/solicitacoes" routerLinkActive="ativo">Solicitações</a>
-  </nav>
 </header>

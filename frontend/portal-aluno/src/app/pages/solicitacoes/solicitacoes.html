@@ -1,32 +1,21 @@
-<section class="card">
-  <h2>Solicitações Escolares</h2>
-  <p class="sub">Envie pedidos e acompanhe o andamento sem depender de mensagens soltas.</p>
+<section class="pedidos-page">
+  <div class="page-header"><div><span class="section-tag"><i></i> CUIDAMOS DE CADA DETALHE</span><h2>A escola está<br><em>a um pedido de distância.</em></h2><p>Peça seus documentos ou fale com a secretaria. A gente cuida do resto.</p></div><div class="header-illustration" aria-hidden="true"><span class="sun">✳</span><span class="paper">✉</span><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span></div></div>
 
-  <form (ngSubmit)="enviar()" class="form-pedido">
-    <select [(ngModel)]="tipo" name="tipo">
-      <option value="Declaração de Matrícula">Declaração de Matrícula</option>
-      <option value="Histórico Escolar">Histórico Escolar</option>
-      <option value="Atendimento da Secretaria">Atendimento da Secretaria</option>
-    </select>
+  <div class="pedidos-grid">
+    <div class="composer-card"><div class="card-heading"><span class="heading-icon">＋</span><div><span class="card-kicker">ESTAMOS AQUI PARA AJUDAR</span><h3>Novo pedido</h3></div></div><p class="composer-sub">Conte o que você precisa e nossa equipe vai te responder.</p>
+      <form (ngSubmit)="enviar()" class="composer-form">
+        <label class="field"><span>Matrícula</span><input type="text" [(ngModel)]="matricula" name="matricula" placeholder="Ex.: 2026001" required /></label>
+        <label class="field"><span>O que você precisa?</span><select [(ngModel)]="tipo" name="tipo"><option value="Declaração de Matrícula">Declaração de matrícula</option><option value="Histórico Escolar">Histórico escolar</option><option value="Atendimento da Secretaria">Atendimento da secretaria</option></select></label>
+        <label class="field"><span>Conte um pouquinho mais</span><textarea [(ngModel)]="descricao" name="descricao" placeholder="Ex.: Preciso do documento para o passe estudantil..." rows="3" required></textarea></label>
+        <button type="submit" class="btn-submit" [disabled]="enviando"><span>{{ enviando ? 'Enviando seu pedido…' : 'Enviar pedido' }}</span><b>↗</b></button>
+        <small class="privacy-note"><span>✦</span> Seus dados são usados somente para atender seu pedido.</small>
+      </form>
+    </div>
 
-    <input
-      type="text"
-      [(ngModel)]="descricao"
-      name="descricao"
-      placeholder="Descreva o que você precisa..."
-      required
-    />
-
-    <button type="submit">Enviar solicitação</button>
-  </form>
-
-  <ul class="lista-pedidos">
-    <li *ngFor="let p of lista">
-      <div>
-        <strong>{{ p.tipo }}</strong>
-        <p>{{ p.observacao }}</p>
-      </div>
-      <span class="status">{{ p.status || 'PENDENTE' }}</span>
-    </li>
-  </ul>
+    <div class="feed-card"><div class="feed-top"><div><span class="card-kicker">ACOMPANHE POR AQUI</span><h3>Seus pedidos</h3></div><span class="count-chip">{{ lista.length }} {{ lista.length === 1 ? 'pedido' : 'pedidos' }}</span></div>
+      <div class="pedido-list" *ngIf="lista.length; else vazio"><article class="pedido-item" *ngFor="let p of lista"><span class="pedido-timeline"></span><div class="pedido-body"><span class="pedido-type">{{ p.tipo }}</span><p class="pedido-desc">{{ p.observacao || 'Sem observações.' }}</p><small class="pedido-date">Pedido recebido pela secretaria</small></div><span class="status-pill">{{ p.status || 'PENDENTE' }}</span></article></div>
+      <ng-template #vazio><div class="empty-state"><span class="empty-icon">✉</span><strong>Nenhum pedido por enquanto</strong><p>Quando você enviar uma solicitação, ela vai aparecer aqui.</p></div></ng-template>
+      <div class="feed-help"><span class="help-icon">✳</span><p><strong>Estamos por perto.</strong><br>Se precisar, a secretaria está pronta para ajudar.</p><span class="help-arrow">↗</span></div>
+    </div>
+  </div>
 </section>
