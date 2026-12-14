@@ -1,40 +1,18 @@
-.topo {
-  background: #4a2328;
-  color: #fff8f3;
-  padding: 18px 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.tag {
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  opacity: 0.85;
-}
-
-h1 {
-  margin: 4px 0 0;
-  font-size: 22px;
-}
-
-.menu {
-  display: flex;
-  gap: 14px;
-}
-
-.menu a {
-  color: #fff8f3;
-  text-decoration: none;
-  padding: 8px 14px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 248, 243, 0.25);
-}
-
-.menu a.ativo {
-  background: #fff8f3;
-  color: #4a2328;
-  font-weight: 600;
-}
+.topbar { position: relative; z-index: 20; color: #f9f8ef; background: var(--bg-ink); }
+.topbar::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(232, 240, 222, .28), transparent); }
+.topbar-inner { max-width: 1220px; min-height: 88px; margin: auto; padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand-block { display: inline-flex; align-items: center; gap: 13px; text-decoration: none; color: inherit; }
+.brand-mark { position: relative; width: 48px; height: 48px; border: 1px solid rgba(255,255,255,.38); border-radius: 16px 16px 16px 5px; display: flex; align-items: center; justify-content: center; gap: 2px; color: #f3d7ae; font: 700 18px 'Playfair Display', Georgia, serif; transform: rotate(-3deg); }
+.brand-mark i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #df8a65; right: 7px; top: 7px; }
+.brand-copy { display: grid; gap: 4px; }
+.brand-eyebrow { color: #b7c8b6; font-size: 9px; font-weight: 800; letter-spacing: .18em; }
+.brand-eyebrow b { color: #df8a65; margin: 0 3px; }
+.brand-title { font: 600 19px 'Playfair Display', Georgia, serif; letter-spacing: -.025em; }
+.brand-title em { color: #d7e0d2; font-style: normal; }
+.nav-pills { display: flex; gap: 5px; padding: 5px; border: 1px solid rgba(255,255,255,.11); border-radius: 15px; background: rgba(255,255,255,.055); }
+.nav-pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; border-radius: 11px; text-decoration: none; color: #c3cec1; font-size: 13px; font-weight: 700; transition: background .2s, color .2s, transform .2s; }
+.nav-pill:hover { color: white; transform: translateY(-1px); }
+.nav-icon { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 7px; color: #e2a07d; background: rgba(226,160,125,.12); font-size: 14px; }
+.nav-pill.is-active { color: #20362c; background: #f2f1e8; box-shadow: 0 3px 10px rgba(0,0,0,.12); }
+.nav-pill.is-active .nav-icon { background: #e5eedf; color: #34765d; }
+@media (max-width: 640px) { .topbar-inner { padding: 14px 18px; align-items: flex-start; flex-direction: column; gap: 15px; } .brand-title { font-size: 17px; } .nav-pills { width: 100%; } .nav-pill { flex: 1; justify-content: center; padding: 9px 8px; font-size: 12px; } }

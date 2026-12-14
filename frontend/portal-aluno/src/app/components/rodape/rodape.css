@@ -1,8 +1,2 @@
-.rodape {
-  text-align: center;
-  padding: 16px;
-  font-size: 13px;
-  color: #5a4648;
-  border-top: 1px solid #e5dad2;
-  margin-top: 32px;
-}
+.rodape { padding: 19px 28px; border-top: 1px solid rgba(75,105,81,.14); background: rgba(255,254,250,.55); }.footer-inner { max-width: 1164px; margin: auto; display: flex; align-items: center; gap: 12px; }.footer-brand { color: #45674f; font: 800 12px 'DM Sans',sans-serif; letter-spacing: .09em; }.footer-brand i { color: #d3805e; font-size: 10px; font-style: normal; }.footer-inner p { flex: 1; margin: 0; color: #7b897d; font-size: 10px; }.footer-inner p span { padding: 0 5px; color: #d08360; }.footer-inner small { color: #a0aaa0; font-size: 8px; font-weight: 800; letter-spacing: .13em; }
+@media(max-width: 600px) { .rodape { padding: 17px 18px; }.footer-inner { flex-wrap: wrap; }.footer-inner p { order: 3; flex-basis: 100%; }.footer-inner small { margin-left: auto; } }

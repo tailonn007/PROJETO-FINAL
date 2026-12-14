@@ -1,93 +1,24 @@
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #faf6f2;
-  color: #2b1d1f;
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
-.container {
-  max-width: 900px;
-  margin: 24px auto;
-  padding: 0 16px;
+:root {
+  --bg-canvas: #f4f3ed;
+  --bg-surface: #fffefa;
+  --bg-ink: #172b25;
+  --text-main: #1d3029;
+  --text-muted: #728078;
+  --border-subtle: #e5e9df;
+  --accent: #d16d4b;
+  --accent-soft: #fff0e9;
+  --teal: #34765d;
+  --teal-soft: #eaf4ed;
+  --amber: #a76a21;
+  --amber-soft: #fff4dc;
+  --radius-lg: 24px;
+  --radius-md: 17px;
+  --radius-sm: 12px;
+  --shadow-card: 0 18px 50px -30px rgba(28, 57, 43, .25), 0 3px 12px rgba(28, 57, 43, .04);
 }
-
-.card {
-  background: #ffffff;
-  border: 1px solid #eadfd7;
-  border-radius: 10px;
-  padding: 20px;
-}
-
-.sub {
-  color: #6b5658;
-  margin-top: 4px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 16px;
-}
-
-th, td {
-  text-align: left;
-  padding: 10px;
-  border-bottom: 1px solid #eee4dc;
-}
-
-.form-pedido {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 16px 0 20px;
-}
-
-.form-pedido select,
-.form-pedido input {
-  padding: 9px 12px;
-  border: 1px solid #d5c5ba;
-  border-radius: 6px;
-  flex: 1;
-  min-width: 180px;
-}
-
-.form-pedido button {
-  background: #4a2328;
-  color: #fff;
-  border: none;
-  padding: 9px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.lista-pedidos {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 10px;
-}
-
-.lista-pedidos li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px;
-  border: 1px solid #eee4dc;
-  border-radius: 8px;
-}
-
-.lista-pedidos p {
-  margin: 4px 0 0;
-  font-size: 14px;
-  color: #5c494b;
-}
-
-.status {
-  font-size: 12px;
-  font-weight: 600;
-  background: #f5ebe6;
-  color: #4a2328;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
+* { box-sizing: border-box; }
+html { min-width: 320px; }
+body { margin: 0; font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: radial-gradient(ellipse at 10% 10%, rgba(208, 226, 205, .52), transparent 34%), radial-gradient(ellipse at 94% 28%, rgba(250, 219, 198, .4), transparent 27%), var(--bg-canvas); color: var(--text-main); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+::selection { background: #dce9d6; color: var(--bg-ink); }

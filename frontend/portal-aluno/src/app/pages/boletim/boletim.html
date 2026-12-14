@@ -1,31 +1,25 @@
-<section class="card">
-  <h2>Boletim e Frequência</h2>
-  <p class="sub">Acompanhamento de notas e presença do aluno.</p>
+<section class="boletim-page">
+  <div class="hero-strip">
+    <div class="hero-copy">
+      <span class="section-tag"><i></i> SEU CAMINHO, SEU RITMO</span>
+      <h2>Aprender também é<br><em>olhar o quanto você cresceu.</em></h2>
+      <p *ngIf="aluno; else semAluno">Olá, {{ aluno.nome }}. Aqui está um retrato da sua jornada neste ano.</p>
+      <ng-template #semAluno><p>Acompanhe suas notas, frequência e evolução ao longo do ano letivo.</p></ng-template>
+    </div>
+    <div class="student-badge"><span class="student-avatar">{{ aluno?.nome?.charAt(0) || 'A' }}</span><div><span class="student-label">SEU PERFIL</span><strong>{{ aluno?.nome || 'Estudante' }}</strong><small>Matrícula #{{ aluno?.matricula || matriculaPadrao }} <span *ngIf="aluno?.turma">· {{ aluno?.turma }}</span></small></div><span class="badge-spark">✳</span></div>
+  </div>
 
-      <table>
-  <thead>
-    <tr>
-      <th>Disciplina</th>
-      <th>1ª Unid.</th>
-      <th>2ª Unid.</th>
-      <th>3ª Unid.</th>
-      <th>4ª Unid.</th>
-      <th>Média</th>
-      <th>Faltas</th>
-      <th>Situação</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr *ngFor="let item of itens">
-      <td>{{ item.disciplina }}</td>
-      <td>{{ item.unidade1 ?? '-' }}</td>
-      <td>{{ item.unidade2 ?? '-' }}</td>
-      <td>{{ item.unidade3 ?? '-' }}</td>
-      <td>{{ item.unidade4 ?? '-' }}</td>
-      <td>{{ item.media ?? '-' }}</td>
-      <td>{{ item.faltas }}</td>
-      <td>{{ item.situacao }}</td>
-    </tr>
-  </tbody>
-</table>
+  <div class="kpi-grid">
+    <article class="kpi-card kpi-highlight"><div class="kpi-top"><span class="kpi-label">Média geral</span><span class="kpi-icon">✳</span></div><strong class="kpi-value">{{ mediaGeral }}<small>/10</small></strong><div class="kpi-foot"><span class="mini-line"></span><span>Seu esforço em números</span></div></article>
+    <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Frequência</span><span class="kpi-icon green">◷</span></div><strong class="kpi-value">{{ totalFaltas }}<small> faltas</small></strong><div class="kpi-foot"><span class="mini-line green-line"></span><span>Somadas em todas as matérias</span></div></article>
+    <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Disciplinas</span><span class="kpi-icon yellow">✎</span></div><strong class="kpi-value">{{ itens.length }}<small> matérias</small></strong><div class="kpi-foot"><span class="mini-line yellow-line"></span><span>Na sua jornada de aprendizado</span></div></article>
+  </div>
+
+  <div class="panel-card">
+    <div class="panel-head"><div><span class="panel-kicker">ANO LETIVO {{ aluno?.anoLetivo || '2026' }}</span><h3>Notas por disciplina</h3></div><span class="panel-note"><i></i> Acompanhe sua evolução</span></div>
+    <div class="table-wrap"><table class="grades-table"><thead><tr><th>Disciplina</th><th>1ª un.</th><th>2ª un.</th><th>3ª un.</th><th>4ª un.</th><th>Média</th><th>Faltas</th><th>Situação</th></tr></thead><tbody>
+      <tr *ngFor="let item of itens"><td class="col-subject"><span class="subject-mark">✳</span><span class="subject-name">{{ item.disciplina }}</span></td><td>{{ item.unidade1 !== null ? (item.unidade1 | number:'1.1-1') : '—' }}</td><td>{{ item.unidade2 !== null ? (item.unidade2 | number:'1.1-1') : '—' }}</td><td>{{ item.unidade3 !== null ? (item.unidade3 | number:'1.1-1') : '—' }}</td><td>{{ item.unidade4 !== null ? (item.unidade4 | number:'1.1-1') : '—' }}</td><td><span class="score-pill" [class.score-low]="(calcularMedia(item) ?? 10) < 7">{{ calcularMedia(item) !== null ? (calcularMedia(item) | number:'1.1-1') : '—' }}</span></td><td>{{ item.faltas }}</td><td><span class="status-badge" [class.is-ok]="item.situacao === 'Aprovado'" [class.is-warn]="item.situacao !== 'Aprovado'">{{ item.situacao }}</span></td></tr>
+    </tbody></table></div>
+    <div class="table-footer"><span>Continue com curiosidade. O próximo passo começa hoje.</span><span class="footer-flower">✿</span></div>
+  </div>
 </section>

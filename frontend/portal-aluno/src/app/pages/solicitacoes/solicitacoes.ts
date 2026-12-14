@@ -2,19 +2,21 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PortalService } from '../../services/portal.service';
-import { Solicitacao } from '../../models/solicitacao';
+import { NovaSolicitacaoDTO, Solicitacao } from '../../models/solicitacao';
 
 @Component({
   selector: 'app-solicitacoes',
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './solicitacoes.html',
-  styleUrl: './solicitacoes.css',
+  styleUrl: './solicitacoes.css'
 })
 export class Solicitacoes implements OnInit {
   lista: Solicitacao[] = [];
+  matricula = '2026001';
   tipo = 'Declaração de Matrícula';
   descricao = '';
+  enviando = false;
 
   constructor(private portalService: PortalService) {}
 
@@ -23,23 +25,30 @@ export class Solicitacoes implements OnInit {
   }
 
   carregar(): void {
-    this.portalService.getSolicitacoes('2026001').subscribe((dados) => {
-      this.lista = dados;
+    this.portalService.getSolicitacoes(this.matricula).subscribe({
+      next: (dados) => { this.lista = dados ?? []; },
+      error: () => { this.lista = []; }
     });
   }
 
   enviar(): void {
-    if (!this.descricao.trim()) return;
+    const descLimpa = this.descricao.trim();
+    if (!descLimpa || this.enviando) return;
 
-    this.portalService
-      .criarSolicitacao({
-        matricula: '2026001',
-        tipo: this.tipo,
-        observacao: this.descricao.trim(),
-      })
-      .subscribe((criada) => {
+    this.enviando = true;
+    const payload: NovaSolicitacaoDTO = {
+      matricula: this.matricula,
+      tipo: this.tipo,
+      observacao: descLimpa
+    };
+
+    this.portalService.criarSolicitacao(payload).subscribe({
+      next: (criada) => {
         this.lista = [criada, ...this.lista];
         this.descricao = '';
-      });
+        this.enviando = false;
+      },
+      error: () => { this.enviando = false; }
+    });
   }
 }
