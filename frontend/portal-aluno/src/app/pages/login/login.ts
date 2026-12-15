@@ -1,9 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { PortalService } from '../../services/portal.service';
-import { Aluno, EmailAutorizado, PerfilAcesso } from '../../models/aluno';
+import { PerfilAcesso } from '../../models/aluno';
 
 @Component({
   selector: 'app-login',
@@ -12,175 +12,130 @@ import { Aluno, EmailAutorizado, PerfilAcesso } from '../../models/aluno';
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
-export class Login implements OnInit {
+export class Login {
   readonly dominioEscolar = '@educandario.carvalho.santos';
-
   perfil: PerfilAcesso = 'ALUNO';
   email = '';
   matricula = '';
-
-  novoEmail = '';
-  novoPerfil: PerfilAcesso = 'ALUNO';
-  novaMatricula = '';
-  emailsCadastrados: EmailAutorizado[] = [];
-
-  alunoAtual: Aluno | null = null;
+  senha = '';
   erroMsg = '';
   sucessoMsg = '';
   carregando = false;
+  modoPrimeiroAcesso = false;
 
-  constructor(
-    private portalService: PortalService,
-    private router: Router
-  ) {}
+  constructor(private portalService: PortalService, private router: Router) {}
 
-  ngOnInit(): void {
-    const salvo = typeof localStorage !== 'undefined'
-      ? localStorage.getItem('alunoLogado')
-      : null;
-    if (salvo) {
-      try {
-        this.alunoAtual = JSON.parse(salvo);
-      } catch {
-        this.alunoAtual = null;
-      }
-    }
-    this.carregarEmails();
-  }
-
-  selecionarPerfil(novoPerfil: PerfilAcesso): void {
-    this.perfil = novoPerfil;
+  selecionarPerfil(perfil: PerfilAcesso): void {
+    this.perfil = perfil;
     this.erroMsg = '';
+    this.sucessoMsg = '';
   }
 
-  rotuloPerfil(p: string): string {
-    return p === 'EDUCADOR' || p === 'PROFESSOR' ? 'Educador' : 'Aluno';
+  alternarPrimeiroAcesso(): void {
+    this.modoPrimeiroAcesso = !this.modoPrimeiroAcesso;
+    this.senha = '';
+    this.erroMsg = '';
+    this.sucessoMsg = '';
   }
 
   entrar(): void {
-    const emailLimpo = this.email.trim().toLowerCase();
-    const matLimpa = this.matricula.trim();
-
-    if (!/^[^\s@]+@educandario\.carvalho\.santos$/.test(emailLimpo)) {
-      this.erroMsg = `O acesso exige e-mail institucional (${this.dominioEscolar}).`;
+    const email = this.email.trim().toLowerCase();
+    const matricula = this.matricula.trim();
+    if (!this.emailEscolarValido(email)) {
+      this.erroMsg = `Use seu e-mail escolar terminado em ${this.dominioEscolar}.`;
       return;
     }
-
-    if (this.perfil === 'ALUNO' && !matLimpa) {
+    if (this.perfil === 'ALUNO' && !matricula) {
       this.erroMsg = 'Informe sua matrícula para localizar seus dados escolares.';
       return;
     }
-
+    if (!this.senha) {
+      this.erroMsg = 'Digite sua senha.';
+      return;
+    }
     if (this.carregando) return;
-    this.erroMsg = '';
-    this.sucessoMsg = '';
-    this.carregando = true;
 
+    localStorage.removeItem('emailEscolar');
+    localStorage.removeItem('perfilUsuario');
+    localStorage.removeItem('portalToken');
+    localStorage.removeItem('alunoLogado');
+    localStorage.removeItem('matriculaAluno');
+    this.iniciarEnvio();
     this.portalService.login({
-      email: emailLimpo,
+      email,
+      senha: this.senha,
       perfil: this.perfil,
-      matricula: this.perfil === 'ALUNO' ? matLimpa : undefined
+      matricula: this.perfil === 'ALUNO' ? matricula : undefined
     }).subscribe({
       next: (res) => {
         this.carregando = false;
         localStorage.setItem('emailEscolar', res.email);
         localStorage.setItem('perfilUsuario', res.perfil);
+        localStorage.setItem('portalToken', res.token);
 
-        if (res.aluno) {
-          this.alunoAtual = res.aluno;
+        if (res.perfil === 'ALUNO' && res.aluno) {
           localStorage.setItem('alunoLogado', JSON.stringify(res.aluno));
           localStorage.setItem('matriculaAluno', res.aluno.matricula);
+          this.router.navigate(['/boletim']);
+          return;
+        }
 
-          this.portalService.getBoletim(res.aluno.matricula).subscribe({
-            next: (boletimRes) => {
-              if (boletimRes?.aluno) {
-                this.alunoAtual = boletimRes.aluno;
-                localStorage.setItem('alunoLogado', JSON.stringify(boletimRes.aluno));
-              }
-              this.router.navigate(['/boletim']);
-            },
-            error: () => {
-              this.router.navigate(['/boletim']);
-            }
-          });
-        } else {
-          this.alunoAtual = null;
+        if (res.perfil === 'EDUCADOR') {
           localStorage.removeItem('alunoLogado');
           localStorage.removeItem('matriculaAluno');
-          this.sucessoMsg = 'Acesso de educador confirmado. Você já pode gerenciar os e-mails autorizados abaixo.';
-          this.carregarEmails();
+          this.router.navigate(['/educador']);
+          return;
         }
+
+        this.erroMsg = 'O servidor não retornou os dados do aluno. Confira a matrícula e tente novamente.';
       },
-      error: (err) => {
+      error: (err) => this.finalizarComErro(err)
+    });
+  }
+
+  configurarPrimeiraSenha(): void {
+    const email = this.email.trim().toLowerCase();
+    if (!this.emailEscolarValido(email)) {
+      this.erroMsg = `Use seu e-mail escolar terminado em ${this.dominioEscolar}.`;
+      return;
+    }
+    if (this.senha.length < 8) {
+      this.erroMsg = 'A senha precisa ter pelo menos 8 caracteres.';
+      return;
+    }
+    if (this.carregando) return;
+
+    this.iniciarEnvio();
+    this.portalService.configurarPrimeiraSenhaEducador(email, this.senha).subscribe({
+      next: (res) => {
         this.carregando = false;
-        this.erroMsg = err?.error?.erro || 'Não foi possível realizar o login.';
-      }
-    });
-  }
-
-  carregarEmails(): void {
-    this.portalService.listarEmails().subscribe({
-      next: (lista) => {
-        this.emailsCadastrados = lista ?? [];
+        this.modoPrimeiroAcesso = false;
+        this.senha = '';
+        this.sucessoMsg = res.mensagem;
+        this.erroMsg = '';
       },
-      error: () => {
-        this.emailsCadastrados = [];
-      }
+      error: (err) => this.finalizarComErro(err)
     });
   }
 
-  adicionarEmail(): void {
-    const emailLimpo = this.novoEmail.trim().toLowerCase();
-    if (!/^[^\s@]+@educandario\.carvalho\.santos$/.test(emailLimpo)) {
-      this.erroMsg = `Cadastre apenas e-mails terminados em ${this.dominioEscolar}.`;
-      return;
-    }
+  private emailEscolarValido(email: string): boolean {
+    return /^[^\s@]+@educandario\.carvalho\.santos$/.test(email);
+  }
 
-    if (this.novoPerfil === 'ALUNO' && !this.novaMatricula.trim()) {
-      this.erroMsg = 'Informe a matrícula do aluno para vincular este e-mail.';
-      return;
-    }
-
-    const jaExisteNaLista = this.emailsCadastrados.some(
-      (item) => item.email.trim().toLowerCase() === emailLimpo
-    );
-    if (jaExisteNaLista) {
-      this.erroMsg = 'Este e-mail já está cadastrado. Não pode haver e-mails duplicados.';
-      return;
-    }
-
+  private iniciarEnvio(): void {
     this.erroMsg = '';
     this.sucessoMsg = '';
-
-    this.portalService.inserirEmail({
-      email: emailLimpo,
-      perfil: this.novoPerfil,
-      matricula: this.novoPerfil === 'ALUNO' ? this.novaMatricula.trim() : undefined
-    }).subscribe({
-      next: (criado) => {
-        this.emailsCadastrados = [criado, ...this.emailsCadastrados];
-        this.novoEmail = '';
-        this.novaMatricula = '';
-        this.sucessoMsg = 'E-mail escolar único salvo no banco de dados.';
-      },
-      error: (err) => {
-        this.erroMsg = err?.error?.erro || 'Erro ao salvar e-mail.';
-      }
-    });
+    this.carregando = true;
   }
 
-  removerEmail(id: number): void {
-    this.erroMsg = '';
-    this.sucessoMsg = '';
-
-    this.portalService.excluirEmail(id).subscribe({
-      next: () => {
-        this.emailsCadastrados = this.emailsCadastrados.filter((item) => item.id !== id);
-        this.sucessoMsg = 'E-mail removido do banco de dados.';
-      },
-      error: (err) => {
-        this.erroMsg = err?.error?.erro || 'Erro ao excluir e-mail.';
-      }
-    });
+  private finalizarComErro(err: any): void {
+    this.carregando = false;
+    if (err?.name === 'TimeoutError') {
+      this.erroMsg = 'A API demorou para responder. Verifique se o servidor e o MySQL estão ativos e tente novamente.';
+    } else if (err?.status === 0) {
+      this.erroMsg = 'Não foi possível conectar à API. Verifique se o backend está ativo em localhost:3000.';
+    } else {
+      this.erroMsg = err?.error?.erro || 'Não foi possível entrar. Confira seus dados e tente novamente.';
+    }
   }
 }

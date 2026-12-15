@@ -1,112 +1,41 @@
 <section class="login-layout">
   <div class="login-card">
     <span class="section-tag">PORTAL ESCOLAR</span>
-    <h2>Entrar no Portal</h2>
-    <p class="login-sub">
-      Use seu e-mail escolar. Alunos também informam a matrícula. O acesso é liberado para endereços cadastrados com <strong>{{ dominioEscolar }}</strong>.
-    </p>
+    <h2>{{ modoPrimeiroAcesso ? 'Ative seu acesso' : 'Boas-vindas de volta' }}</h2>
+    <p class="login-sub">Entre com seu e-mail <strong>{{ dominioEscolar }}</strong>{{ perfil === 'ALUNO' ? ' e sua matrícula.' : '.' }}</p>
 
-    <div class="role-switch" role="tablist" aria-label="Tipo de usuário">
-      <button
-        type="button"
-        class="role-btn"
-        [class.is-selected]="perfil === 'ALUNO'"
-        (click)="selecionarPerfil('ALUNO')"
-      >
-        Sou aluno
-      </button>
-      <button
-        type="button"
-        class="role-btn"
-        [class.is-selected]="perfil === 'EDUCADOR'"
-        (click)="selecionarPerfil('EDUCADOR')"
-      >
-        Sou educador
-      </button>
+    <div class="role-switch" role="tablist" aria-label="Tipo de usuário" *ngIf="!modoPrimeiroAcesso">
+      <button type="button" class="role-btn" [class.is-selected]="perfil === 'ALUNO'" (click)="selecionarPerfil('ALUNO')">Sou aluno</button>
+      <button type="button" class="role-btn" [class.is-selected]="perfil === 'EDUCADOR'" (click)="selecionarPerfil('EDUCADOR')">Sou educador</button>
     </div>
 
-    <form (ngSubmit)="entrar()" class="login-form">
+    <form (ngSubmit)="modoPrimeiroAcesso ? configurarPrimeiraSenha() : entrar()" class="login-form">
       <label class="field">
         <span>E-mail escolar</span>
-        <input
-          type="email"
-          [(ngModel)]="email"
-          name="email"
-          [placeholder]="'nome' + dominioEscolar"
-          required
-        />
+        <input type="email" [(ngModel)]="email" name="email" [placeholder]="'nome' + dominioEscolar" autocomplete="username" required />
       </label>
 
-      <label class="field" *ngIf="perfil === 'ALUNO'">
-        <span>Matrícula (puxa os dados do aluno)</span>
-        <input
-          type="text"
-          [(ngModel)]="matricula"
-          name="matricula"
-          placeholder="Ex.: 2026001"
-          [required]="perfil === 'ALUNO'"
-        />
+      <label class="field" *ngIf="perfil === 'ALUNO' && !modoPrimeiroAcesso">
+        <span>Matrícula</span>
+        <input type="text" [(ngModel)]="matricula" name="matricula" placeholder="Ex.: 2026001" autocomplete="off" required />
       </label>
 
-      <p class="erro-msg" *ngIf="erroMsg">{{ erroMsg }}</p>
-      <p class="sucesso-msg" *ngIf="sucessoMsg">{{ sucessoMsg }}</p>
+      <label class="field">
+        <span>{{ modoPrimeiroAcesso ? 'Crie uma senha (mínimo 8 caracteres)' : 'Senha' }}</span>
+        <input type="password" [(ngModel)]="senha" name="senha" [minlength]="modoPrimeiroAcesso ? 8 : 1" [placeholder]="modoPrimeiroAcesso ? 'Crie uma senha segura' : 'Digite sua senha'" [autocomplete]="modoPrimeiroAcesso ? 'new-password' : 'current-password'" required />
+      </label>
+
+      <p class="erro-msg" *ngIf="erroMsg" role="alert">{{ erroMsg }}</p>
+      <p class="sucesso-msg" *ngIf="sucessoMsg" role="status">{{ sucessoMsg }}</p>
 
       <button type="submit" class="btn-entrar" [disabled]="carregando">
-        {{ carregando ? 'Entrando...' : (perfil === 'ALUNO' ? 'Entrar como aluno' : 'Entrar como educador') }}
+        {{ carregando ? 'Conectando…' : (modoPrimeiroAcesso ? 'Salvar senha de educador' : (perfil === 'ALUNO' ? 'Entrar como aluno' : 'Entrar como educador')) }}
       </button>
     </form>
 
-    <div class="aluno-box" *ngIf="alunoAtual">
-      <span class="box-label">ÚLTIMO ALUNO CARREGADO</span>
-      <strong>{{ alunoAtual.nome }}</strong>
-      <span>Matrícula: {{ alunoAtual.matricula }} • Turma: {{ alunoAtual.turma }} • {{ alunoAtual.anoLetivo }}</span>
-    </div>
-  </div>
-
-  <div class="emails-card">
-    <div class="emails-head">
-      <div>
-        <span class="section-tag">BANCO DE DADOS</span>
-        <h3>E-mails Autorizados</h3>
-      </div>
-      <span class="count-chip">{{ emailsCadastrados.length }}</span>
-    </div>
-
-    <form (ngSubmit)="adicionarEmail()" class="add-email-form">
-      <input
-        type="email"
-        [(ngModel)]="novoEmail"
-        name="novoEmail"
-        [placeholder]="'aluno' + dominioEscolar"
-        required
-      />
-      <select [(ngModel)]="novoPerfil" name="novoPerfil">
-        <option value="ALUNO">Aluno</option>
-        <option value="EDUCADOR">Educador</option>
-      </select>
-      <input
-        *ngIf="novoPerfil === 'ALUNO'"
-        type="text"
-        [(ngModel)]="novaMatricula"
-        name="novaMatricula"
-        placeholder="Matrícula do aluno"
-        required
-      />
-      <button type="submit" class="btn-add">Inserir</button>
-    </form>
-
-    <ul class="email-list" *ngIf="emailsCadastrados.length; else semEmails">
-      <li *ngFor="let item of emailsCadastrados">
-        <div>
-          <strong>{{ item.email }}</strong>
-          <small>{{ rotuloPerfil(item.perfil) }}<span *ngIf="item.matricula"> • Matrícula {{ item.matricula }}</span></small>
-        </div>
-        <button type="button" class="btn-del" (click)="removerEmail(item.id)">Excluir</button>
-      </li>
-    </ul>
-
-    <ng-template #semEmails>
-      <p class="empty-msg">Nenhum e-mail cadastrado ainda.</p>
-    </ng-template>
+    <button *ngIf="perfil === 'EDUCADOR'" type="button" class="first-access" (click)="alternarPrimeiroAcesso()">
+      {{ modoPrimeiroAcesso ? 'Voltar para entrar' : 'Primeiro acesso? Criar senha de educador' }}
+    </button>
+    <p class="login-footnote">Apenas e-mails escolares cadastrados podem acessar o portal.</p>
   </div>
 </section>

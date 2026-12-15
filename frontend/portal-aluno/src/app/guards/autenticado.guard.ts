@@ -10,5 +10,6 @@ export const autenticadoGuard: CanActivateFn = () => {
 
   const email = localStorage.getItem('emailEscolar');
   const perfil = localStorage.getItem('perfilUsuario');
-  return email && perfil === 'ALUNO' ? true : router.createUrlTree(['/login']);
+  const token = localStorage.getItem('portalToken');
+  return email && token && perfil === 'ALUNO' ? true : router.createUrlTree(['/login']);
 };

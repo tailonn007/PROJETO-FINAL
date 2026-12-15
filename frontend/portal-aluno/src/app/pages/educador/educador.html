@@ -1,0 +1,35 @@
+<section class="educador-page">
+  <header class="page-heading">
+    <div><span class="section-tag">ÁREA DO EDUCADOR</span><h2>Contas dos alunos</h2><p>Cadastre o e-mail escolar, a matrícula e uma senha para cada estudante.</p></div>
+    <button type="button" class="btn-sair" (click)="sair()">Sair da conta <span>↗</span></button>
+  </header>
+
+  <div class="manager-grid">
+    <section class="form-card">
+      <span class="form-icon">＋</span>
+      <span class="card-kicker">NOVO ACESSO</span>
+      <h3>Cadastrar aluno</h3>
+      <p class="form-intro">O aluno usará esses dados para entrar no portal e consultar o próprio boletim.</p>
+
+      <form class="student-form" (ngSubmit)="adicionarAluno()">
+        <label class="field"><span>E-mail escolar</span><input type="email" [(ngModel)]="email" name="email" [placeholder]="'aluno' + dominioEscolar" required /></label>
+        <label class="field"><span>Matrícula</span><input type="text" [(ngModel)]="matricula" name="matricula" placeholder="Ex.: 2026001" required /></label>
+        <label class="field"><span>Senha inicial <small>(mínimo 8 caracteres)</small></span><input type="password" [(ngModel)]="senha" name="senha" placeholder="Crie uma senha para o aluno" minlength="8" autocomplete="new-password" required /></label>
+        <p class="form-error" *ngIf="erro" role="alert">{{ erro }}</p>
+        <p class="form-success" *ngIf="sucesso" role="status">{{ sucesso }}</p>
+        <button class="btn-salvar" type="submit" [disabled]="salvando">{{ salvando ? 'Salvando conta…' : 'Criar conta do aluno' }} <span>↗</span></button>
+        <small class="privacy-note">As senhas são protegidas antes de serem armazenadas.</small>
+      </form>
+    </section>
+
+    <section class="list-card">
+      <header class="list-heading"><div><span class="card-kicker">GERENCIAMENTO DE ACESSO</span><h3>Contas cadastradas</h3></div><span class="count-chip">{{ emails.length }}</span></header>
+      <p class="list-error" *ngIf="erroLista" role="alert">{{ erroLista }}</p>
+      <div class="loading-state" *ngIf="carregando">Carregando contas…</div>
+      <ul class="account-list" *ngIf="!carregando && !erroLista && emails.length; else semContas">
+        <li *ngFor="let conta of emails"><div class="account-avatar">{{ conta.email.charAt(0).toUpperCase() }}</div><div class="account-info"><strong>{{ conta.email }}</strong><small>{{ conta.perfil === 'ALUNO' ? 'Aluno' : 'Educador' }}<span *ngIf="conta.matricula"> · Matrícula {{ conta.matricula }}</span></small></div><button type="button" class="btn-excluir" (click)="excluir(conta)" [attr.aria-label]="'Excluir conta de ' + conta.email">Excluir</button></li>
+      </ul>
+      <ng-template #semContas><div class="empty-state" *ngIf="!carregando && !erroLista"><span>✉</span><strong>Nenhuma conta cadastrada</strong><p>As contas dos alunos aparecerão aqui.</p></div></ng-template>
+    </section>
+  </div>
+</section>
