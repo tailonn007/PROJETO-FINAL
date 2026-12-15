@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { timeout } from 'rxjs/operators';
 import { Aluno, BoletimResponse, EmailAutorizado, PerfilAcesso } from '../models/aluno';
 import { Solicitacao, NovaSolicitacaoDTO } from '../models/solicitacao';
+import { API_URL } from '../api-url';
 
 export interface LoginPayload {
   email: string;
@@ -25,7 +26,7 @@ export interface LoginResponse {
 })
 export class PortalService {
   private http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:3000/api';
+  private readonly apiUrl = API_URL;
 
   login(dados: LoginPayload): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(`${this.apiUrl}/auth/login`, dados).pipe(timeout(10000));
