@@ -13,7 +13,7 @@ import { NovaSolicitacaoDTO, Solicitacao } from '../../models/solicitacao';
 })
 export class Solicitacoes implements OnInit {
   lista: Solicitacao[] = [];
-  matricula = '2026001';
+  matricula = '';
   tipo = 'Declaração de Matrícula';
   descricao = '';
   enviando = false;
@@ -21,7 +21,10 @@ export class Solicitacoes implements OnInit {
   constructor(private portalService: PortalService) {}
 
   ngOnInit(): void {
-    this.carregar();
+    this.matricula = typeof localStorage !== 'undefined'
+      ? localStorage.getItem('matriculaAluno') ?? ''
+      : '';
+    if (this.matricula) this.carregar();
   }
 
   carregar(): void {

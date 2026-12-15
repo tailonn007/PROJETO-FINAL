@@ -18,7 +18,6 @@ export class Login implements OnInit {
   perfil: PerfilAcesso = 'ALUNO';
   email = '';
   matricula = '';
-  senha = '';
 
   novoEmail = '';
   novoPerfil: PerfilAcesso = 'ALUNO';
@@ -36,7 +35,9 @@ export class Login implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const salvo = localStorage.getItem('alunoLogado');
+    const salvo = typeof localStorage !== 'undefined'
+      ? localStorage.getItem('alunoLogado')
+      : null;
     if (salvo) {
       try {
         this.alunoAtual = JSON.parse(salvo);
@@ -60,8 +61,13 @@ export class Login implements OnInit {
     const emailLimpo = this.email.trim().toLowerCase();
     const matLimpa = this.matricula.trim();
 
-    if (!emailLimpo || !emailLimpo.endsWith(this.dominioEscolar)) {
+    if (!/^[^\s@]+@educandario\.carvalho\.santos$/.test(emailLimpo)) {
       this.erroMsg = `O acesso exige e-mail institucional (${this.dominioEscolar}).`;
+      return;
+    }
+
+    if (this.perfil === 'ALUNO' && !matLimpa) {
+      this.erroMsg = 'Informe sua matrícula para localizar seus dados escolares.';
       return;
     }
 
@@ -73,8 +79,7 @@ export class Login implements OnInit {
     this.portalService.login({
       email: emailLimpo,
       perfil: this.perfil,
-      matricula: matLimpa || undefined,
-      senha: this.senha || undefined
+      matricula: this.perfil === 'ALUNO' ? matLimpa : undefined
     }).subscribe({
       next: (res) => {
         this.carregando = false;
@@ -99,10 +104,11 @@ export class Login implements OnInit {
             }
           });
         } else {
-          if (matLimpa) {
-            localStorage.setItem('matriculaAluno', matLimpa);
-          }
-          this.router.navigate(['/boletim']);
+          this.alunoAtual = null;
+          localStorage.removeItem('alunoLogado');
+          localStorage.removeItem('matriculaAluno');
+          this.sucessoMsg = 'Acesso de educador confirmado. Você já pode gerenciar os e-mails autorizados abaixo.';
+          this.carregarEmails();
         }
       },
       error: (err) => {
@@ -125,8 +131,13 @@ export class Login implements OnInit {
 
   adicionarEmail(): void {
     const emailLimpo = this.novoEmail.trim().toLowerCase();
-    if (!emailLimpo || !emailLimpo.endsWith(this.dominioEscolar)) {
+    if (!/^[^\s@]+@educandario\.carvalho\.santos$/.test(emailLimpo)) {
       this.erroMsg = `Cadastre apenas e-mails terminados em ${this.dominioEscolar}.`;
+      return;
+    }
+
+    if (this.novoPerfil === 'ALUNO' && !this.novaMatricula.trim()) {
+      this.erroMsg = 'Informe a matrícula do aluno para vincular este e-mail.';
       return;
     }
 
@@ -144,7 +155,7 @@ export class Login implements OnInit {
     this.portalService.inserirEmail({
       email: emailLimpo,
       perfil: this.novoPerfil,
-      matricula: this.novaMatricula.trim() || undefined
+      matricula: this.novoPerfil === 'ALUNO' ? this.novaMatricula.trim() : undefined
     }).subscribe({
       next: (criado) => {
         this.emailsCadastrados = [criado, ...this.emailsCadastrados];

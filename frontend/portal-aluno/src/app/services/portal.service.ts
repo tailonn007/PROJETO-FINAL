@@ -8,7 +8,6 @@ export interface LoginPayload {
   email: string;
   perfil: PerfilAcesso;
   matricula?: string;
-  senha?: string;
 }
 
 export interface LoginResponse {
@@ -30,15 +29,15 @@ export class PortalService {
   }
 
   listarEmails(): Observable<EmailAutorizado[]> {
-    return this.http.get<EmailAutorizado[]>(`${this.apiUrl}/emails`);
+    return this.http.get<EmailAutorizado[]>(`${this.apiUrl}/auth/emails`);
   }
 
   inserirEmail(dados: { email: string; perfil: PerfilAcesso; matricula?: string }): Observable<EmailAutorizado> {
-    return this.http.post<EmailAutorizado>(`${this.apiUrl}/emails`, dados);
+    return this.http.post<EmailAutorizado>(`${this.apiUrl}/auth/emails`, dados);
   }
 
   excluirEmail(id: number): Observable<{ mensagem: string }> {
-    return this.http.delete<{ mensagem: string }>(`${this.apiUrl}/emails/${id}`);
+    return this.http.delete<{ mensagem: string }>(`${this.apiUrl}/auth/emails/${id}`);
   }
 
   getBoletim(matricula: string): Observable<BoletimResponse> {

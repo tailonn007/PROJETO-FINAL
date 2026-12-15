@@ -3,7 +3,7 @@
     <span class="section-tag">PORTAL ESCOLAR</span>
     <h2>Entrar no Portal</h2>
     <p class="login-sub">
-      Acesso exclusivo para e-mails <strong>{{ dominioEscolar }}</strong>.
+      Use seu e-mail escolar. Alunos também informam a matrícula. O acesso é liberado para endereços cadastrados com <strong>{{ dominioEscolar }}</strong>.
     </p>
 
     <div class="role-switch" role="tablist" aria-label="Tipo de usuário">
@@ -44,16 +44,7 @@
           [(ngModel)]="matricula"
           name="matricula"
           placeholder="Ex.: 2026001"
-        />
-      </label>
-
-      <label class="field">
-        <span>Senha</span>
-        <input
-          type="password"
-          [(ngModel)]="senha"
-          name="senha"
-          placeholder="Digite sua senha"
+          [required]="perfil === 'ALUNO'"
         />
       </label>
 
@@ -94,10 +85,12 @@
         <option value="EDUCADOR">Educador</option>
       </select>
       <input
+        *ngIf="novoPerfil === 'ALUNO'"
         type="text"
         [(ngModel)]="novaMatricula"
         name="novaMatricula"
-        placeholder="Matrícula (opcional)"
+        placeholder="Matrícula do aluno"
+        required
       />
       <button type="submit" class="btn-add">Inserir</button>
     </form>

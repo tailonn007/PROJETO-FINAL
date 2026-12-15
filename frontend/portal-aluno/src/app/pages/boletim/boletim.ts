@@ -13,11 +13,16 @@ import { Aluno, BoletimResponse, Nota } from '../../models/aluno';
 export class Boletim implements OnInit {
   aluno: Aluno | null = null;
   itens: Nota[] = [];
-  matriculaPadrao = '2026001';
+  matriculaPadrao = '';
 
   constructor(private portalService: PortalService) {}
 
   ngOnInit(): void {
+    this.matriculaPadrao = typeof localStorage !== 'undefined'
+      ? localStorage.getItem('matriculaAluno') ?? ''
+      : '';
+    if (!this.matriculaPadrao) return;
+
     this.portalService.getBoletim(this.matriculaPadrao).subscribe({
       next: (res: BoletimResponse) => {
         this.aluno = res.aluno;
