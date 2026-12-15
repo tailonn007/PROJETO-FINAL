@@ -17,7 +17,7 @@ export class Educador implements OnInit {
   emails: EmailAutorizado[] = [];
   email = '';
   matricula = '';
-  senha = 'this.senha';
+  senha = '';
   carregando = false;
   salvando = false;
   erro = '';
