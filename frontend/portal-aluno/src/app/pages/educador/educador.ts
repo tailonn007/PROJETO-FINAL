@@ -69,7 +69,7 @@ export class Educador implements OnInit {
     this.erro = '';
     this.sucesso = '';
     this.salvando = true;
-    this.portal.inserirEmail({ email, matricula, senha, perfil: 'ALUNO' }).subscribe({
+    this.portal.inserirEmail({ email, matricula, senha: this.senha, perfil: 'ALUNO' }).subscribe({
       next: (criado) => {
         this.emails = [criado, ...this.emails];
         this.email = '';
