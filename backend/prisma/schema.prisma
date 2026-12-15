@@ -8,6 +8,7 @@ datasource db {
 }
 
 model Aluno {
+  email String? @unique
   id           Int           @id @default(autoincrement())
   matricula    String        @unique
   nome         String
@@ -37,4 +38,12 @@ model Solicitacao {
   dataCriacao DateTime @default(now())
   alunoId     Int
   aluno       Aluno    @relation(fields: [alunoId], references: [id])
+}
+
+model EmailAutorizado {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  perfil    String   @default("ALUNO")
+  matricula String?
+  criadoEm  DateTime @default(now())
 }
